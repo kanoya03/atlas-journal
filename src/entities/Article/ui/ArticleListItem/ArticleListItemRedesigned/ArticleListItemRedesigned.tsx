@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { formatArticleDate } from '../../../lib/formatArticleDate';
 import { classNames } from '@/shared/lib/classNames/classNames';
 import cls from './ArticleListItemRedesigned.module.scss';
 import { ArticleListItemProps } from '../ArticleListItem';
@@ -58,7 +59,7 @@ export const ArticleListItemRedesigned = memo((props: ArticleListItemProps) => {
                 <VStack max gap="16">
                     <HStack gap="8" max>
                         {userInfo}
-                        <Text text={article.createdAt} />
+                        <Text text={formatArticleDate(article.createdAt)} />
                     </HStack>
                     <Text title={article.title} bold />
                     <Text title={article.subtitle} size="s" />
@@ -111,7 +112,7 @@ export const ArticleListItemRedesigned = memo((props: ArticleListItemProps) => {
                     <VStack gap="4" className={cls.footer} max>
                         <HStack justify="between" max>
                             <Text
-                                text={article.createdAt}
+                                text={formatArticleDate(article.createdAt)}
                                 className={cls.date}
                             />
                             {views}

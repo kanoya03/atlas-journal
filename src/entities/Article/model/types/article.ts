@@ -39,3 +39,8 @@ export interface Article {
     type: ArticleType[];
     blocks: ArticleBlock[];
 }
+
+export type ArticleDraft = Pick<
+    Article,
+    'title' | 'subtitle' | 'img' | 'type' | 'blocks'
+>;

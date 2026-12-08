@@ -30,8 +30,8 @@ export const ArticleDetailsComments = memo(
         const dispatch = useAppDispatch();
 
         const onSendComment = useCallback(
-            (text: string) => {
-                dispatch(addCommentForArticle(text));
+            async (text: string) => {
+                await dispatch(addCommentForArticle(text)).unwrap();
             },
             [dispatch],
         );

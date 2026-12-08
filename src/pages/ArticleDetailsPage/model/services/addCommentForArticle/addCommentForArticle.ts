@@ -15,7 +15,7 @@ export const addCommentForArticle = createAsyncThunk<
     const userData = getUserAuthData(getState());
     const article = getArticleDetailsData(getState());
 
-    if (!userData || !text || !article) {
+    if (!userData || !text.trim() || !article) {
         return rejectWithValue('no data');
     }
 
@@ -23,7 +23,7 @@ export const addCommentForArticle = createAsyncThunk<
         const response = await extra.api.post<Comment>('/comments', {
             articleId: article.id,
             userId: userData.id,
-            text,
+            text: text.trim(),
         });
 
         if (!response.data) {

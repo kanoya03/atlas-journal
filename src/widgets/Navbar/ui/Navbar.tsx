@@ -2,7 +2,6 @@ import { useTranslation } from 'react-i18next';
 import { memo, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { classNames } from '@/shared/lib/classNames/classNames';
-import { getFeatureFlag } from '@/shared/lib/features';
 import { getRouteArticleCreate } from '@/shared/const/router';
 import { AppLink } from '@/shared/ui/redesigned/AppLink';
 import { LoginModal } from '@/features/AuthByUsername';
@@ -24,20 +23,30 @@ export const Navbar = memo(({ className }: NavbarProps) => {
         <header className={classNames(cls.Navbar, {}, [className])}>
             {authData ? (
                 <>
-                    {!getFeatureFlag('isAppRedesigned') && (
-                        <AppLink to={getRouteArticleCreate()} className={cls.action}>
-                            {t('Создать статью')}
-                        </AppLink>
-                    )}
+                    <AppLink
+                        to={getRouteArticleCreate()}
+                        className={cls.action}
+                    >
+                        {t('Создать статью')}
+                    </AppLink>
                     <NotificationButton />
                     <AvatarDropdown />
                 </>
             ) : (
-                <button type="button" className={cls.action} onClick={() => setIsAuthModal(true)}>
+                <button
+                    type="button"
+                    className={cls.action}
+                    onClick={() => setIsAuthModal(true)}
+                >
                     {t('Войти')}
                 </button>
             )}
-            {isAuthModal && <LoginModal isOpen={isAuthModal} onClose={() => setIsAuthModal(false)} />}
+            {isAuthModal && (
+                <LoginModal
+                    isOpen={isAuthModal}
+                    onClose={() => setIsAuthModal(false)}
+                />
+            )}
         </header>
     );
 });

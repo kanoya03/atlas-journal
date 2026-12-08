@@ -1,87 +1,38 @@
 import { useSelector } from 'react-redux';
-import { useCallback } from 'react';
-import {
-    getArticlesPageOrder,
-    getArticlesPageSearch,
-    getArticlesPageSort,
-    getArticlesPageType,
-    getArticlesPageView,
-} from '../../model/selectors/articlesPageSelectors';
+import { useSearchParams } from 'react-router-dom';
 import { ArticleSortField, ArticleType, ArticleView } from '@/entities/Article';
-import { articlesPageActions } from '../../model/slices/articlesPageSlice';
 import { SortOrder } from '@/shared/types/sort';
 import { useAppDispatch } from '@/shared/lib/hooks/useAppDispatch/useAppDispatch';
-import { fetchArticlesList } from '../../model/services/fetchArticlesList/fetchArticlesList';
-import { useDebounce } from '@/shared/lib/hooks/useDebounce/useDebounce';
+import { getArticlesPageView } from '../../model/selectors/articlesPageSelectors';
+import { articlesPageActions } from '../../model/slices/articlesPageSlice';
+import { readArticleFilters } from '../articleFilters';
 
 export function useArticleFilters() {
     const view = useSelector(getArticlesPageView);
-    const sort = useSelector(getArticlesPageSort);
-    const order = useSelector(getArticlesPageOrder);
-    const search = useSelector(getArticlesPageSearch);
-    const type = useSelector(getArticlesPageType);
-
     const dispatch = useAppDispatch();
+    const [params, setParams] = useSearchParams();
+    const filters = readArticleFilters(params);
 
-    const fetchData = useCallback(() => {
-        dispatch(fetchArticlesList({ replace: true }));
-    }, [dispatch]);
-
-    const debouncedFetchData = useDebounce(fetchData, 500);
-
-    const onChangeView = useCallback(
-        (view: ArticleView) => {
-            dispatch(articlesPageActions.setView(view));
-        },
-        [dispatch],
-    );
-
-    const onChangeSort = useCallback(
-        (newSort: ArticleSortField) => {
-            dispatch(articlesPageActions.setSort(newSort));
-            dispatch(articlesPageActions.setPage(1));
-            fetchData();
-        },
-        [dispatch, fetchData],
-    );
-
-    const onChangeOrder = useCallback(
-        (newOrder: SortOrder) => {
-            dispatch(articlesPageActions.setOrder(newOrder));
-            dispatch(articlesPageActions.setPage(1));
-            fetchData();
-        },
-        [dispatch, fetchData],
-    );
-
-    const onChangeSearch = useCallback(
-        (search: string) => {
-            dispatch(articlesPageActions.setSearch(search));
-            dispatch(articlesPageActions.setPage(1));
-            debouncedFetchData();
-        },
-        [dispatch, debouncedFetchData],
-    );
-
-    const onChangeType = useCallback(
-        (value: ArticleType) => {
-            dispatch(articlesPageActions.setType(value));
-            dispatch(articlesPageActions.setPage(1));
-            fetchData();
-        },
-        [dispatch, fetchData],
-    );
+    const changeFilter = (
+        key: keyof typeof filters,
+        value: string,
+        replace = false,
+    ) => {
+        if (filters[key] === value) return;
+        const next = new URLSearchParams(params);
+        if (value) next.set(key, value);
+        else next.delete(key);
+        setParams(next, { replace });
+    };
 
     return {
+        ...filters,
         view,
-        sort,
-        order,
-        search,
-        type,
-        onChangeView,
-        onChangeSort,
-        onChangeOrder,
-        onChangeSearch,
-        onChangeType,
+        onChangeView: (value: ArticleView) =>
+            dispatch(articlesPageActions.setView(value)),
+        onChangeSort: (value: ArticleSortField) => changeFilter('sort', value),
+        onChangeOrder: (value: SortOrder) => changeFilter('order', value),
+        onChangeSearch: (value: string) => changeFilter('search', value, true),
+        onChangeType: (value: ArticleType) => changeFilter('type', value),
     };
 }

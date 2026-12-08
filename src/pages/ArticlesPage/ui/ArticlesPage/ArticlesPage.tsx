@@ -1,12 +1,11 @@
 import { useTranslation } from 'react-i18next';
-import { memo, useCallback } from 'react';
+import { memo, useCallback, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { classNames } from '@/shared/lib/classNames/classNames';
 import {
     DynamicModuleLoader,
     ReducersList,
 } from '@/shared/lib/components/DynamicModuleLoader/DynamicModuleLoader';
-import { useInitialEffect } from '@/shared/lib/hooks/useInitialEffect/useInitialEffect';
 import { useAppDispatch } from '@/shared/lib/hooks/useAppDispatch/useAppDispatch';
 import { Page } from '@/widgets/Page';
 import { ArticleInfiniteList } from '../ArticleInfiniteList/ArticleInfiniteList';
@@ -39,9 +38,13 @@ const ArticlesPage = (props: ArticlesPageProps) => {
         dispatch(fetchNextArticlesPage());
     }, [dispatch]);
 
-    useInitialEffect(() => {
-        dispatch(initArticlesPage(searchParams));
-    });
+    useEffect(() => {
+        if (__PROJECT__ !== 'frontend') return undefined;
+        const timer = setTimeout(() => {
+            dispatch(initArticlesPage(searchParams));
+        }, 250);
+        return () => clearTimeout(timer);
+    }, [dispatch, searchParams]);
 
     const heading = <h1>{t('Статьи')}</h1>;
 
@@ -60,11 +63,9 @@ const ArticlesPage = (props: ArticlesPageProps) => {
                             <Page
                                 data-testid="ArticlesPage"
                                 onScrollEnd={onLoadNextPart}
-                                className={classNames(
-                                    cls.ArticlesPage,
-                                    {},
-                                    [className],
-                                )}
+                                className={classNames(cls.ArticlesPage, {}, [
+                                    className,
+                                ])}
                             >
                                 <ArticleInfiniteList />
                                 <ArticlePageGreeting />

@@ -1,6 +1,7 @@
 import { useTranslation } from 'react-i18next';
 import { memo, useEffect } from 'react';
 import { useSelector } from 'react-redux';
+import { formatArticleDate } from '../../lib/formatArticleDate';
 import {
     DynamicModuleLoader,
     ReducersList,
@@ -60,7 +61,9 @@ const Deprecated = () => {
                 </HStack>
                 <HStack gap="8" className={cls.articleInfo}>
                     <Icon className={cls.icon} Svg={CalendarIcon} />
-                    <TextDeprecated text={article?.createdAt} />
+                    <TextDeprecated
+                        text={formatArticleDate(article?.createdAt)}
+                    />
                 </HStack>
             </VStack>
             {article?.blocks.map(renderArticleBlock)}
@@ -73,7 +76,9 @@ const Redesigned = () => {
 
     return (
         <>
-            <h1 className={cls.headline} data-testid="ArticleDetails.Info">{article?.title}</h1>
+            <h1 className={cls.headline} data-testid="ArticleDetails.Info">
+                {article?.title}
+            </h1>
             <p className={cls.subtitle}>{article?.subtitle}</p>
             <AppImage
                 fallback={

@@ -1,6 +1,9 @@
 import { useTranslation } from 'react-i18next';
 import React, { memo, useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
+import { $api } from '@/shared/api/api';
+import { rtkApi } from '@/shared/api/rtkApi';
+import { getAuthorizationHeader } from '@/shared/lib/session/sessionStorage';
 import { classNames } from '@/shared/lib/classNames/classNames';
 import { Avatar as AvatarDeprecated } from '@/shared/ui/deprecated/Avatar';
 import { Dropdown as DropdownDeprecated } from '@/shared/ui/deprecated/Popups';
@@ -32,7 +35,14 @@ export const AvatarDropdown = memo((props: AvatarDropdownProps) => {
     const authData = useSelector(getUserAuthData);
 
     const onLogout = useCallback(() => {
+        const authorization = getAuthorizationHeader();
+        if (authorization) {
+            $api.post('/logout', null, {
+                headers: { Authorization: authorization },
+            }).catch(() => undefined);
+        }
         dispatch(userActions.logout());
+        dispatch(rtkApi.util.resetApiState());
     }, [dispatch]);
 
     const isAdminPanelAvailable = isAdmin || isManager;

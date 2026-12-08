@@ -1,3 +1,1 @@
-export interface ArticleEditFormSchema {
-    id: string;
-}
+export { ArticleEditor } from './ui/ArticleEditor';

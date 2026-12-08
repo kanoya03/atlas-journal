@@ -3,7 +3,6 @@
     "private": true,
     "version": "1.0.0",
     "description": "A digital journal for technology, science and economics.",
-
     "scripts": {
         "start": "webpack serve --env port=3000",
         "start:vite": "vite",
@@ -18,10 +17,10 @@
         "lint:scss": "npx stylelint \"**/*.scss\"",
         "lint:scss:fix": "npx stylelint \"**/*.scss\" --fix",
         "test:unit": "jest --config ./config/jest/jest.config.ts",
-        "test:e2e": "cypress open",
-        "test:ui": "npx loki test",
+        "test:e2e": "node scripts/run-e2e.js open",
+        "test:ui": "node scripts/test-visual.js test --reactUri http://127.0.0.1:6006",
         "test:ui:ok": "npx loki approve",
-        "test:ui:ci": "loki --requireReference --reactUri file:./storybook-static",
+        "test:ui:ci": "node scripts/test-visual.js test --requireReference",
         "test:ui:report": "npm run test:ui:json && npm run test:ui:html",
         "test:ui:json": "node scripts/generate-visual-json-report.js",
         "test:ui:html": "reg-cli --from .loki/report.json --report .loki/report.html",
@@ -30,7 +29,10 @@
         "prepare": "husky install",
         "generate:slice": "node ./scripts/createSlice/index.js",
         "postinstall": "node ./scripts/clear-cache.js",
-        "remove-feature": "ts-node ./scripts/remove-feature.ts"
+        "remove-feature": "ts-node ./scripts/remove-feature.ts",
+        "test:api": "node --test json-server/index.test.js",
+        "test:e2e:ci": "node scripts/run-e2e.js",
+        "test:ui:update": "node scripts/test-visual.js update"
     },
     "lint-staged": {
         "**/*.{ts,tsx}": [
@@ -94,7 +96,7 @@
         "jest-html-reporters": "^3.0.10",
         "json-server": "^0.17.0",
         "lint-staged": "^13.0.3",
-        "loki": "^0.28.1",
+        "loki": "0.35.1",
         "mini-css-extract-plugin": "^2.5.3",
         "prettier": "2.7.1",
         "react-refresh": "^0.12.0",
@@ -138,12 +140,12 @@
     "loki": {
         "configurations": {
             "chrome.laptop": {
-                "target": "chrome.docker",
+                "target": "chrome.app",
                 "width": 1366,
                 "height": 768
             },
             "chrome.iphone7": {
-                "target": "chrome.docker",
+                "target": "chrome.app",
                 "preset": "iPhone 7"
             }
         }

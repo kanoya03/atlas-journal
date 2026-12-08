@@ -22,6 +22,28 @@ describe('Пользователь заходит на страницу стат
         cy.addComment('text');
         cy.getByTestId('CommentCard.Content').should('have.length', 1);
     });
+    it('Сохраняет черновик комментария при ошибке API', () => {
+        cy.intercept('POST', '**/comments', { statusCode: 503 }).as(
+            'failedComment',
+        );
+        cy.addComment('Draft to retry');
+        cy.wait('@failedComment');
+        cy.getByTestId('AddCommentForm.Input').should(
+            'have.value',
+            'Draft to retry',
+        );
+        cy.get('[role=alert]').should('be.visible');
+    });
+    it('Сохраняет изменения автора статьи', () => {
+        cy.visit(`/articles/${currentArticleId}/edit`);
+        cy.get('main form input').first().clear().type('Updated title');
+        cy.get('main form button[type=submit]').click();
+        cy.location('pathname').should('eq', `/articles/${currentArticleId}`);
+        cy.getByTestId('ArticleDetails.Info').should(
+            'contain.text',
+            'Updated title',
+        );
+    });
     it('И ставит оценку', () => {
         cy.getByTestId('ArticleDetails.Info');
         cy.getByTestId('RatingCard').scrollIntoView();

@@ -1,3 +1,5 @@
+import { sessionRequest } from '../api';
+
 export const updateProfile = (firstname: string, lastname: string) => {
     cy.getByTestId('EditableProfileCardHeader.EditButton').click();
     cy.getByTestId('ProfileCard.firstname').clear().type(firstname);
@@ -6,18 +8,16 @@ export const updateProfile = (firstname: string, lastname: string) => {
 };
 
 export const resetProfile = (profileId: string) => {
-    return cy.request({
+    return sessionRequest<void>({
         method: 'PUT',
-        url: `http://localhost:8000/profile/${profileId}`,
-        headers: { Authorization: 'asasf' },
+        url: `/profile/${profileId}`,
         body: {
-            id: '4',
             first: 'test',
             lastname: 'user',
-            age: 465,
+            age: 28,
             currency: 'EUR',
             country: 'Ukraine',
-            city: 'Moscow',
+            city: 'Berlin',
             username: 'testuser',
             avatar: '/media/avatar.svg',
         },
@@ -28,7 +28,7 @@ declare global {
     namespace Cypress {
         interface Chainable {
             updateProfile(firstname: string, lastname: string): Chainable<void>;
-            resetProfile(profileId: string): Chainable<void>;
+            resetProfile(profileId: string): Chainable<Cypress.Response<void>>;
         }
     }
 }

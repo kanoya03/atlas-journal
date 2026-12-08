@@ -1,14 +1,14 @@
 import axios from 'axios';
-import { USER_LOCALSTORAGE_KEY } from '@/shared/const/localstorage';
+import { getAuthorizationHeader } from '@/shared/lib/session/sessionStorage';
 
 export const $api = axios.create({
     baseURL: __API__,
 });
 
 $api.interceptors.request.use((config) => {
-    if (config.headers) {
-        config.headers.Authorization =
-            localStorage.getItem(USER_LOCALSTORAGE_KEY) || '';
+    const authorization = getAuthorizationHeader();
+    if (config.headers && authorization && !config.headers.Authorization) {
+        config.headers.Authorization = authorization;
     }
     return config;
 });

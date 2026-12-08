@@ -10,6 +10,7 @@ import { SortOrder } from '@/shared/types/sort';
 export interface ArticlesPageSchema extends EntityState<Article> {
     isLoading?: boolean;
     error?: string;
+    activeRequestId?: string;
 
     page: number;
     limit: number;

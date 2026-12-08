@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import { useTranslation } from 'react-i18next';
+import { formatArticleDate } from '../../../lib/formatArticleDate';
 import { classNames } from '@/shared/lib/classNames/classNames';
 import cls from '../ArticleListItem.module.scss';
 import { Text } from '@/shared/ui/deprecated/Text';
@@ -52,7 +53,10 @@ export const ArticleListItemDeprecated = memo((props: ArticleListItemProps) => {
                             text={article.user.username}
                             className={cls.username}
                         />
-                        <Text text={article.createdAt} className={cls.date} />
+                        <Text
+                            text={formatArticleDate(article.createdAt)}
+                            className={cls.date}
+                        />
                     </div>
                     <Text title={article.title} className={cls.title} />
                     {types}
@@ -102,7 +106,10 @@ export const ArticleListItemDeprecated = memo((props: ArticleListItemProps) => {
                         src={article.img}
                         className={cls.img}
                     />
-                    <Text text={article.createdAt} className={cls.date} />
+                    <Text
+                        text={formatArticleDate(article.createdAt)}
+                        className={cls.date}
+                    />
                 </div>
                 <div className={cls.infoWrapper}>
                     {types}

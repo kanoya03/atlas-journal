@@ -1,15 +1,16 @@
+import { SESSION_TOKEN_LOCALSTORAGE_KEY } from '@/shared/const/localstorage';
 import { userActions } from '@/entities/User';
 import { TestAsyncThunk } from '@/shared/lib/tests/TestAsyncThunk/TestAsyncThunk';
 import { loginByUsername } from './loginByUsername';
 
 describe('loginByUsername.test', () => {
-
-
     test('success login', async () => {
         const userValue = { username: '123', id: '1' };
 
         const thunk = new TestAsyncThunk(loginByUsername);
-        thunk.api.post.mockReturnValue(Promise.resolve({ data: userValue }));
+        thunk.api.post.mockResolvedValue({
+            data: { user: userValue, token: 'test-token' },
+        });
         const result = await thunk.callThunk({
             username: '123',
             password: '123',
@@ -22,6 +23,9 @@ describe('loginByUsername.test', () => {
         expect(thunk.api.post).toHaveBeenCalled();
         expect(result.meta.requestStatus).toBe('fulfilled');
         expect(result.payload).toEqual(userValue);
+        expect(localStorage.getItem(SESSION_TOKEN_LOCALSTORAGE_KEY)).toBe(
+            'test-token',
+        );
     });
 
     test('error login', async () => {

@@ -1,5 +1,5 @@
 import { useTranslation } from 'react-i18next';
-import { memo, useCallback } from 'react';
+import { memo, useCallback, useState } from 'react';
 import { useSelector } from 'react-redux';
 import { classNames } from '@/shared/lib/classNames/classNames';
 import { Input as InputDeprecated } from '@/shared/ui/deprecated/Input';
@@ -17,10 +17,7 @@ import {
     addCommentFormActions,
     addCommentFormReducer,
 } from '../../model/slices/addCommentFormSlice';
-import {
-    getAddCommentFormError,
-    getAddCommentFormText,
-} from '../../model/selectors/addCommentFormSelectors';
+import { getAddCommentFormText } from '../../model/selectors/addCommentFormSelectors';
 import cls from './AddCommentForm.module.scss';
 import { ToggleFeatures } from '@/shared/lib/features';
 import { Input } from '@/shared/ui/redesigned/Input';
@@ -29,7 +26,7 @@ import { Card } from '@/shared/ui/redesigned/Card';
 
 export interface AddCommentFormProps {
     className?: string;
-    onSendComment: (text: string) => void;
+    onSendComment: (text: string) => void | Promise<void>;
 }
 
 const reducers: ReducersList = {
@@ -40,80 +37,106 @@ const AddCommentForm = memo((props: AddCommentFormProps) => {
     const { className, onSendComment } = props;
     const { t } = useTranslation();
     const text = useSelector(getAddCommentFormText);
-    const error = useSelector(getAddCommentFormError);
+    const [isSending, setSending] = useState(false);
+    const [hasError, setError] = useState(false);
     const dispatch = useAppDispatch();
 
     const onCommentTextChange = useCallback(
         (value: string) => {
             dispatch(addCommentFormActions.setText(value));
+            setError(false);
         },
         [dispatch],
     );
 
-    const onSendHandler = useCallback(() => {
-        onSendComment(text || '');
-        onCommentTextChange('');
-    }, [onCommentTextChange, onSendComment, text]);
+    const onSendHandler = useCallback(async () => {
+        const draft = text?.trim();
+        if (!draft || isSending) return;
+
+        setSending(true);
+        setError(false);
+        try {
+            await onSendComment(draft);
+            onCommentTextChange('');
+        } catch {
+            setError(true);
+        } finally {
+            setSending(false);
+        }
+    }, [isSending, onCommentTextChange, onSendComment, text]);
 
     return (
         <DynamicModuleLoader reducers={reducers}>
-            <ToggleFeatures
-                feature="isAppRedesigned"
-                on={
-                    <Card padding="24" border="partial" fullWidth>
+            <>
+                <ToggleFeatures
+                    feature="isAppRedesigned"
+                    on={
+                        <Card padding="24" border="partial" fullWidth>
+                            <HStack
+                                data-testid="AddCommentForm"
+                                justify="between"
+                                max
+                                gap="16"
+                                className={classNames(
+                                    cls.AddCommentFormRedesigned,
+                                    {},
+                                    [className],
+                                )}
+                            >
+                                <Input
+                                    className={cls.input}
+                                    placeholder={t('Введите текст комментария')}
+                                    readonly={isSending}
+                                    value={text}
+                                    data-testid="AddCommentForm.Input"
+                                    onChange={onCommentTextChange}
+                                />
+                                <Button
+                                    data-testid="AddCommentForm.Button"
+                                    disabled={isSending || !text?.trim()}
+                                    onClick={onSendHandler}
+                                >
+                                    {t('Отправить')}
+                                </Button>
+                            </HStack>
+                        </Card>
+                    }
+                    off={
                         <HStack
                             data-testid="AddCommentForm"
                             justify="between"
                             max
-                            gap="16"
-                            className={classNames(
-                                cls.AddCommentFormRedesigned,
-                                {},
-                                [className],
-                            )}
+                            className={classNames(cls.AddCommentForm, {}, [
+                                className,
+                            ])}
                         >
-                            <Input
+                            <InputDeprecated
                                 className={cls.input}
                                 placeholder={t('Введите текст комментария')}
+                                readonly={isSending}
                                 value={text}
                                 data-testid="AddCommentForm.Input"
                                 onChange={onCommentTextChange}
                             />
-                            <Button
+                            <ButtonDeprecated
                                 data-testid="AddCommentForm.Button"
+                                disabled={isSending || !text?.trim()}
+                                theme={ButtonTheme.OUTLINE}
                                 onClick={onSendHandler}
                             >
                                 {t('Отправить')}
-                            </Button>
+                            </ButtonDeprecated>
                         </HStack>
-                    </Card>
-                }
-                off={
-                    <HStack
-                        data-testid="AddCommentForm"
-                        justify="between"
-                        max
-                        className={classNames(cls.AddCommentForm, {}, [
-                            className,
-                        ])}
-                    >
-                        <InputDeprecated
-                            className={cls.input}
-                            placeholder={t('Введите текст комментария')}
-                            value={text}
-                            data-testid="AddCommentForm.Input"
-                            onChange={onCommentTextChange}
-                        />
-                        <ButtonDeprecated
-                            data-testid="AddCommentForm.Button"
-                            theme={ButtonTheme.OUTLINE}
-                            onClick={onSendHandler}
-                        >
-                            {t('Отправить')}
-                        </ButtonDeprecated>
-                    </HStack>
-                }
-            />
+                    }
+                />
+                {hasError && (
+                    <p className={cls.error} role="alert">
+                        {t(
+                            'Не удалось отправить комментарий. Попробуйте ещё раз.',
+                        )}
+                    </p>
+                )}
+            </>
         </DynamicModuleLoader>
     );
 });

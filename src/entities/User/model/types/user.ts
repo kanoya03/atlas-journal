@@ -11,6 +11,11 @@ export interface User {
     jsonSettings?: JsonSettings;
 }
 
+export interface UserSession {
+    user: User;
+    token: string;
+}
+
 export interface UserSchema {
     authData?: User;
 

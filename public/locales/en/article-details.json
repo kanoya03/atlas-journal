@@ -2,5 +2,28 @@
     "Статья не найдена": "Article not found",
     "Комментарии": "Comments",
     "Назад к списку": "Back to list",
-    "Рекомендуем": "Recommend"
+    "Рекомендуем": "Recommend",
+    "editor": {
+        "edit": "Edit article",
+        "create": "Create article",
+        "title": "Title",
+        "subtitle": "Subtitle",
+        "cover": "Cover image URL",
+        "topic": "Topic",
+        "technology": "Technology",
+        "science": "Science",
+        "economics": "Economics",
+        "code": "Code",
+        "image": "Image URL",
+        "caption": "Caption",
+        "sectionTitle": "Section heading",
+        "section": "Section text",
+        "addSection": "Add section",
+        "removeSection": "Remove section",
+        "save": "Save article",
+        "cancel": "Cancel",
+        "loading": "Loading article…",
+        "loadError": "Could not load the article.",
+        "saveError": "Could not save the article. Check the fields and try again."
+    }
 }

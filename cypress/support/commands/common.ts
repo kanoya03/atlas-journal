@@ -1,37 +1,42 @@
-import { USER_LOCALSTORAGE_KEY } from '../../../src/shared/const/localstorage';
-import { User } from '../../../src/entities/User';
+import {
+    SESSION_TOKEN_LOCALSTORAGE_KEY,
+    USER_LOCALSTORAGE_KEY,
+} from '../../../src/shared/const/localstorage';
+import { User, UserSession } from '../../../src/entities/User';
+import { apiUrl } from '../api';
 import { selectByTestId } from '../../helpers/selectByTestId';
 
-export const login = (
-    username: string = 'testuser',
-    password: string = '123',
-) => {
+export const login = (username = 'testuser', password = '123') => {
     return cy
-        .request({
+        .request<UserSession>({
             method: 'POST',
-            url: 'http://localhost:8000/login',
-            body: {
-                username,
-                password,
-            },
+            url: `${apiUrl()}/login`,
+            body: { username, password },
         })
-        .then(({ body }) => {
-            window.localStorage.setItem(
-                USER_LOCALSTORAGE_KEY,
-                JSON.stringify(body),
-            );
-            return body;
+        .then(({ body: { user, token } }) => {
+            return cy
+                .visit('/', {
+                    onBeforeLoad(window) {
+                        window.localStorage.setItem(
+                            USER_LOCALSTORAGE_KEY,
+                            user.id,
+                        );
+                        window.localStorage.setItem(
+                            SESSION_TOKEN_LOCALSTORAGE_KEY,
+                            token,
+                        );
+                    },
+                })
+                .then(() => user);
         });
 };
 
-export const getByTestId = (testId: string) => {
-    return cy.get(selectByTestId(testId));
-};
+export const getByTestId = (testId: string) => cy.get(selectByTestId(testId));
 
 declare global {
     namespace Cypress {
         interface Chainable {
-            login(email?: string, password?: string): Chainable<User>;
+            login(username?: string, password?: string): Chainable<User>;
             getByTestId(testId: string): Chainable<JQuery<HTMLElement>>;
         }
     }

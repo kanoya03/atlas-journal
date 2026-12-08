@@ -5,7 +5,6 @@ import {
     getArticlesPageIsLoading,
     getArticlesPageNum,
 } from '../../selectors/articlesPageSelectors';
-import { articlesPageActions } from '../../slices/articlesPageSlice';
 import { fetchArticlesList } from '../fetchArticlesList/fetchArticlesList';
 
 export const fetchNextArticlesPage = createAsyncThunk<
@@ -18,8 +17,7 @@ export const fetchNextArticlesPage = createAsyncThunk<
     const page = getArticlesPageNum(getState());
     const isLoading = getArticlesPageIsLoading(getState());
 
-    if (hasMore && !isLoading) {
-        dispatch(articlesPageActions.setPage(page + 1));
-        dispatch(fetchArticlesList({}));
+    if (getState().articlesPage?._inited && hasMore && !isLoading) {
+        await dispatch(fetchArticlesList({ page: page + 1 }));
     }
 });

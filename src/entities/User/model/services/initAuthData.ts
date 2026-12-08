@@ -1,4 +1,8 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
+import {
+    clearSession,
+    getAuthorizationHeader,
+} from '@/shared/lib/session/sessionStorage';
 import { ThunkConfig } from '@/app/providers/StoreProvider';
 import { getUserDataByIdQuery } from '../../api/userApi';
 import { User } from '../types/user';
@@ -9,12 +13,13 @@ import {
 
 export const initAuthData = createAsyncThunk<User, void, ThunkConfig<string>>(
     'user/initAuthData',
-    async (newJsonSettings, thunkApi) => {
+    async (_, thunkApi) => {
         const { rejectWithValue, dispatch } = thunkApi;
 
         const userId = localStorage.getItem(USER_LOCALSTORAGE_KEY);
 
-        if (!userId) {
+        if (!userId || !getAuthorizationHeader()) {
+            clearSession();
             return rejectWithValue('');
         }
 
@@ -30,7 +35,11 @@ export const initAuthData = createAsyncThunk<User, void, ThunkConfig<string>>(
 
             return response;
         } catch (e) {
-            console.log(e);
+            if (
+                [401, 403].includes(Number((e as { status?: number })?.status))
+            ) {
+                clearSession();
+            }
             return rejectWithValue('');
         }
     },

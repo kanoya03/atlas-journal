@@ -9,6 +9,7 @@ describe('fetchNextArticlesPage.test', () => {
         const thunk = new TestAsyncThunk(fetchNextArticlesPage, {
             articlesPage: {
                 page: 2,
+                _inited: true,
                 ids: [],
                 entities: {},
                 limit: 5,
@@ -19,13 +20,14 @@ describe('fetchNextArticlesPage.test', () => {
 
         await thunk.callThunk();
 
-        expect(thunk.dispatch).toBeCalledTimes(4);
-        expect(fetchArticlesList).toHaveBeenCalled();
+        expect(thunk.dispatch).toBeCalledTimes(3);
+        expect(fetchArticlesList).toHaveBeenCalledWith({ page: 3 });
     });
     test('fetchAritcleList not called', async () => {
         const thunk = new TestAsyncThunk(fetchNextArticlesPage, {
             articlesPage: {
                 page: 2,
+                _inited: true,
                 ids: [],
                 entities: {},
                 limit: 5,

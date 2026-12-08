@@ -2,7 +2,11 @@ export { ArticleDetailsSkeleton } from './ui/ArticleDetails/ArticleDetails';
 
 export { ArticleDetails } from './ui/ArticleDetails/ArticleDetails';
 
-export type { Article } from './model/types/article';
+export type {
+    Article,
+    ArticleBlock,
+    ArticleDraft,
+} from './model/types/article';
 
 export type { ArticleDetailsSchema } from './model/types/articleDetailsSchema';
 
@@ -14,3 +18,5 @@ export {
     ArticleSortField,
     ArticleBlockType,
 } from './model/consts/articleConsts';
+
+export { formatArticleDate } from './lib/formatArticleDate';

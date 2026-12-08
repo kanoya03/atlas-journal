@@ -60,5 +60,7 @@
     "Свернуть меню": "Collapse menu",
     "Доступ к демо: user / 123": "Demo sign-in: user / 123",
     "Сменить язык": "Change language",
-    "Сменить тему": "Change theme"
+    "Сменить тему": "Change theme",
+    "Редактировать": "Edit",
+    "Не удалось отправить комментарий. Попробуйте ещё раз.": "Could not send your comment. Please try again."
 }

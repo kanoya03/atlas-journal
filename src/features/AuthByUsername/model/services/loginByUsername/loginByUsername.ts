@@ -1,5 +1,6 @@
 import { createAsyncThunk } from '@reduxjs/toolkit';
-import { User, userActions } from '@/entities/User';
+import { User, UserSession, userActions } from '@/entities/User';
+import { storeSession } from '@/shared/lib/session/sessionStorage';
 import { ThunkConfig } from '@/app/providers/StoreProvider';
 
 interface LoginByUsernameProps {
@@ -15,16 +16,17 @@ export const loginByUsername = createAsyncThunk<
     const { extra, dispatch, rejectWithValue } = thunkApi;
 
     try {
-        const response = await extra.api.post<User>('/login', authData);
+        const response = await extra.api.post<UserSession>('/login', authData);
 
-        if (!response.data) {
+        if (!response.data?.user || !response.data.token) {
             throw new Error();
         }
 
-        dispatch(userActions.setAuthData(response.data));
-        return response.data;
-    } catch (e) {
-        console.log(e);
+        const { user, token } = response.data;
+        storeSession(user.id, token);
+        dispatch(userActions.setAuthData(user));
+        return user;
+    } catch {
         return rejectWithValue('error');
     }
 });
