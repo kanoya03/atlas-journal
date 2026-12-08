@@ -1,0 +1,46 @@
+:root {
+    --font-family-main: system-ui, "Segoe UI", sans-serif;
+    --font-family-text-redesigned: var(--font-family-main);
+    --font-family-header-redesigned: var(--font-family-main);
+    --font-editorial: georgia, "Times New Roman", serif;
+    --font-size-s: 13px;
+    --font-line-s: 20px;
+    --font-size-m: 15px;
+    --font-line-m: 24px;
+    --font-size-l: 22px;
+    --font-line-l: 30px;
+    --font-size-xl: 32px;
+    --font-line-xl: 40px;
+    --font-s: var(--font-size-s) / var(--font-line-s) var(--font-family-main);
+    --font-m: var(--font-size-m) / var(--font-line-m) var(--font-family-main);
+    --font-l: var(--font-size-l) / var(--font-line-l) var(--font-family-main);
+    --font-xl: var(--font-size-xl) / var(--font-line-xl) var(--font-family-main);
+    --font-s-redesigned: var(--font-s);
+    --font-m-redesigned: var(--font-m);
+    --font-l-redesigned: var(--font-l);
+    --font-xl-redesigned: var(--font-xl);
+    --navbar-height: 65px;
+    --sidebar-width: 220px;
+    --sidebar-width-collapsed: 76px;
+    --page-gutter: clamp(18px, 4vw, 56px);
+    --modal-z-index: 1000;
+    --overlay-z-index: 100;
+    --overlay-color: rgb(16 25 23 / 55%);
+}
+
+:root,
+.app_light_theme,
+.app_dark_theme,
+.app_orange_theme {
+    --bg-color: var(--bg-redesigned);
+    --inverted-bg-color: var(--dark-bg-redesigned);
+    --primary-color: var(--text-redesigned);
+    --secondary-color: var(--hint-redesigned);
+    --inverted-primary-color: var(--text-redesigned);
+    --inverted-secondary-color: var(--hint-redesigned);
+    --code-bg: var(--light-bg-redesigned);
+    --card-bg: var(--dark-bg-redesigned);
+    --listbox-bg: var(--dark-bg-redesigned);
+    --red-light: var(--cancel-redesigned);
+    --red-dark: var(--cancel-redesigned);
+}

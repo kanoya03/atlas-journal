@@ -1,0 +1,11 @@
+{
+  "id": "1",
+  "first": "test",
+  "lastname": "user",
+  "age": 28,
+  "currency": "EUR",
+  "country": "Ukraine",
+  "city": "Berlin",
+  "username": "testuser",
+  "avatar": "/media/avatar.svg"
+}

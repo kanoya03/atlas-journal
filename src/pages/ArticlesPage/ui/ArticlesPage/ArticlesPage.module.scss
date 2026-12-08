@@ -1,0 +1,21 @@
+.ArticlesPage {
+    min-height: 100%;
+
+    .list {
+        margin-top: 24px;
+    }
+}
+
+.heading {
+    display: flex;
+    min-width: 0;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+
+    h1 {
+        font: 500 clamp(32px, 5vw, 52px) / 1.08 var(--font-editorial);
+        letter-spacing: -0.025em;
+    }
+}

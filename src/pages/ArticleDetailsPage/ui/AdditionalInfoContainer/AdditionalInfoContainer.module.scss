@@ -1,0 +1,9 @@
+.card {
+    width: min(250px, 100%);
+}
+
+@media (width <= 1050px) {
+    .card {
+        width: 100%;
+    }
+}

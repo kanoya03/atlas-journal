@@ -1,0 +1,25 @@
+.ArticlesFilters {
+    width: min(250px, 100%);
+    border: 1px solid var(--surface-border);
+}
+
+@media (width <= 1050px) {
+    .ArticlesFilters {
+        width: 100%;
+        padding: 16px;
+    }
+
+    .fields {
+        gap: 12px;
+
+        .tabs {
+            flex-flow: row wrap;
+            gap: 4px;
+        }
+
+        .sort > div {
+            flex-flow: row wrap;
+            align-items: center;
+        }
+    }
+}

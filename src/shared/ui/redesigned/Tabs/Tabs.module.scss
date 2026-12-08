@@ -1,0 +1,24 @@
+.Tabs {
+    display: flex;
+    gap: 8px;
+}
+
+.tab {
+    padding: 6px 12px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text-redesigned);
+    cursor: pointer;
+    text-align: left;
+
+    &:hover {
+        background: var(--light-bg-redesigned);
+    }
+}
+
+.selected {
+    background: var(--accent-soft);
+    color: var(--accent-redesigned);
+    font-weight: 600;
+}

@@ -1,0 +1,20 @@
+.LoginForm {
+    display: flex;
+    width: min(360px, calc(100vw - 80px));
+    flex-direction: column;
+    gap: 12px;
+}
+
+.input {
+    width: 100%;
+}
+
+.loginBtn {
+    align-self: flex-end;
+    margin-top: 4px;
+}
+
+.demo {
+    color: var(--hint-redesigned);
+    font: var(--font-s);
+}

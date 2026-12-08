@@ -1,0 +1,50 @@
+.item {
+    display: flex;
+    min-height: 40px;
+    align-items: center;
+    gap: 10px;
+    padding: 7px 10px;
+    border-radius: 8px;
+    color: var(--hint-redesigned);
+    font-size: 14px;
+    font-weight: 600;
+    white-space: nowrap;
+
+    &:hover {
+        background: var(--light-bg-redesigned);
+    }
+}
+
+.icon {
+    width: 24px;
+    height: 24px;
+    flex: none;
+    fill: currentcolor;
+}
+
+.collapsed {
+    justify-content: center;
+
+    .link {
+        display: none;
+    }
+}
+
+.active {
+    background: var(--accent-soft);
+    color: var(--accent-redesigned);
+}
+
+@media (width <= 760px) {
+    .item {
+        padding: 6px 8px;
+    }
+
+    .icon {
+        display: none;
+    }
+
+    .collapsed .link {
+        display: inline;
+    }
+}

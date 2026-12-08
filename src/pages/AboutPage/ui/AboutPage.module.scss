@@ -1,0 +1,26 @@
+.panel {
+    display: grid;
+    max-width: 760px;
+    gap: 18px;
+    padding: clamp(24px, 5vw, 52px);
+    border: 1px solid var(--surface-border);
+    border-radius: 16px;
+    background: var(--dark-bg-redesigned);
+
+    h1 {
+        font: 500 clamp(32px, 5vw, 54px) / 1.08 var(--font-editorial);
+    }
+
+    p {
+        max-width: 57ch;
+        color: var(--hint-redesigned);
+        line-height: 1.65;
+    }
+
+    a {
+        width: fit-content;
+        color: var(--accent-redesigned);
+        text-decoration: underline;
+        text-underline-offset: 4px;
+    }
+}

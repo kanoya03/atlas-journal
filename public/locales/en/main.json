@@ -1,0 +1,20 @@
+{
+    "title": "Ideas worth exploring",
+    "intro": "A digital journal for anyone curious about how technology, science and the economy shape everyday life.",
+    "browse": "Browse articles",
+    "tryDemo": "Try the demo",
+    "about": "About the journal",
+    "topics": "Topics",
+    "technology": {
+        "title": "Technology",
+        "description": "Tools, ideas and practical notes on building software."
+    },
+    "science": {
+        "title": "Science",
+        "description": "How researchers observe, measure and explain the world."
+    },
+    "economics": {
+        "title": "Economics",
+        "description": "The decisions and trade-offs behind everyday markets."
+    }
+}

@@ -1,0 +1,9 @@
+/build
+/dist
+node_modules
+.idea
+/storybook-static
+.loki/report.html
+.loki/report.json
+/reports/unit
+/extractedTranslations/

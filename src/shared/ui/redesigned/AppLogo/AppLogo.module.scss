@@ -1,0 +1,22 @@
+.logo {
+    display: inline-flex;
+    width: fit-content;
+    align-items: center;
+    gap: 10px;
+    color: var(--text-redesigned);
+    white-space: nowrap;
+}
+
+.mark {
+    display: grid;
+    width: 36px;
+    height: 36px;
+    place-items: center;
+    border-radius: 9px;
+    background: var(--accent-bg);
+    color: var(--accent-ink);
+}
+
+.name {
+    font: 600 21px / 1 var(--font-editorial);
+}

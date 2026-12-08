@@ -1,0 +1,35 @@
+@import "reset";
+@import "variables/global";
+@import "themes/normal";
+@import "themes/dark";
+@import "themes/orange";
+
+body {
+    background: var(--bg-redesigned);
+    color: var(--text-redesigned);
+    font: var(--font-m);
+    scrollbar-color: var(--hint-redesigned) var(--bg-redesigned);
+}
+
+.app,
+.app_redesigned {
+    min-height: 100vh;
+    background: var(--bg-redesigned);
+    color: var(--text-redesigned);
+}
+
+.content-page {
+    display: flex;
+    min-width: 0;
+}
+
+:where(a, button, input, select, textarea):focus-visible {
+    outline: 2px solid var(--accent-redesigned);
+    outline-offset: 3px;
+}
+
+@media (width <= 760px) {
+    .content-page {
+        flex-direction: column;
+    }
+}

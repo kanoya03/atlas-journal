@@ -1,0 +1,38 @@
+.MainLayout {
+    display: grid;
+    grid-template-areas: "content right";
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 20px;
+}
+
+.content {
+    grid-area: content;
+    width: 100%;
+    min-width: 0;
+}
+
+.right {
+    grid-area: right;
+    position: sticky;
+    top: 24px;
+    height: fit-content;
+    min-width: 0;
+
+    &:empty {
+        display: none;
+    }
+}
+
+@media (width <= 1050px) {
+    .MainLayout {
+        grid-template-areas:
+            "right"
+            "content";
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .right {
+        position: static;
+    }
+}

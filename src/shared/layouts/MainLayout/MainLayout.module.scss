@@ -1,0 +1,49 @@
+.MainLayout {
+    display: grid;
+    grid-template:
+        "sidebar header" auto
+        "sidebar content" 1fr / auto minmax(0, 1fr);
+    min-height: 100vh;
+}
+
+.sidebar {
+    grid-area: sidebar;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+}
+
+.header {
+    grid-area: header;
+    min-width: 0;
+}
+
+.content {
+    grid-area: content;
+    width: 100%;
+    max-width: 1440px;
+    min-width: 0;
+    justify-self: center;
+    padding: clamp(24px, 4vw, 52px) var(--page-gutter) 64px;
+}
+
+.toolbar {
+    position: fixed;
+    right: 16px;
+    bottom: 16px;
+    z-index: 2;
+}
+
+@media (width <= 760px) {
+    .MainLayout {
+        grid-template:
+            "sidebar" auto
+            "header" auto
+            "content" 1fr / minmax(0, 1fr);
+    }
+
+    .sidebar {
+        position: static;
+        height: auto;
+    }
+}

@@ -1,0 +1,32 @@
+.ArticleDetails {
+    min-height: 100%;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.avatar {
+    margin: 0 auto;
+}
+
+.img {
+    width: 100%;
+    max-height: 400px;
+    border-radius: 10px;
+    object-fit: cover;
+}
+
+.headline {
+    font: 500 clamp(32px, 5vw, 52px) / 1.08 var(--font-editorial);
+    letter-spacing: -0.025em;
+}
+
+.subtitle {
+    color: var(--hint-redesigned);
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+.title,
+.skeleton {
+    max-width: 100%;
+}

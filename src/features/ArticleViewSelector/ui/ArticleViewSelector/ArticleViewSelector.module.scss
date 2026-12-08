@@ -1,0 +1,12 @@
+.ArticleViewSelector {
+    .notSelected {
+        fill: var(--secondary-color);
+    }
+}
+
+.ArticleViewSelectorRedesigned {
+    .notSelected {
+        color: var(--hint-redesigned);
+        opacity: 0.65;
+    }
+}

@@ -1,0 +1,24 @@
+.Page {
+    flex-grow: 1;
+    flex-shrink: 100;
+    min-width: 0;
+    height: calc(100vh - var(--navbar-height));
+    overflow-y: auto;
+    padding: clamp(24px, 4vw, 52px) var(--page-gutter) 64px;
+}
+
+.PageRedesigned {
+    min-width: 0;
+}
+
+.trigger {
+    height: 20px;
+    margin: 10px;
+}
+
+@media (width <= 760px) {
+    .Page {
+        height: auto;
+        overflow: visible;
+    }
+}
