@@ -52,7 +52,11 @@ const MainPage = () => {
                 <ul className={cls.topicGrid}>
                     {topics.map(({ image, title, description }) => (
                         <li key={image} className={cls.topic}>
-                            <img src={image} alt="" loading="lazy" />
+                            <img
+                                src={image}
+                                alt=""
+                                loading={__PROJECT__ === 'storybook' ? 'eager' : 'lazy'}
+                            />
                             <div>
                                 <h3>{title}</h3>
                                 <p>{description}</p>

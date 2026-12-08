@@ -34,4 +34,4 @@ React, TypeScript, Redux Toolkit, RTK Query, React Router, SCSS Modules и i18ne
 
 Для работы собранного приложения нужен совместимый API по пути `/api`. Его адрес можно задать при сборке командой `npm run build:prod -- --env apiUrl=АДРЕС_API`.
 
-Локальные визуальные эталоны записаны на Windows. GitHub Actions использует эталоны Windows Server из .loki/reference-ci. При расхождениях снимки из CI доступны в артефакте loki-screenshots. Для обновления снимков после изменений интерфейса используйте `npm run test:ui:update` с собранным Storybook и установленным Chrome.
+Локальные визуальные эталоны записаны на Windows. GitHub Actions использует эталоны Windows Server из `.loki/reference-ci`. При расхождениях снимки из CI доступны в артефакте `loki-screenshots`. Для обновления снимков после изменений интерфейса используйте `npm run test:ui:update` с собранным Storybook и установленным Chrome.
